@@ -2,81 +2,101 @@
 import subprocess
 import sys
 
-program = "college_mgmt.py"
-
-test_cases = [
+tests = [
     {
-        "name": "A+ Grade",
-        "marks": [95, 95, 95, 95, 95],
-        "expected": ["Result: PASS", "Grade: A+"]
+        "name": "Valid two subjects",
+        "input": "2\nPython\n120\nMachine Learning\n90\n",
+        "expected": ["Python Marks: 120.0", "Machine Learning Marks: 90.0",
+                    "Percentage: 70.0", "Result: PASS", "Grade: B"]
     },
     {
-        "name": "A Grade",
-        "marks": [85, 85, 85, 85, 85],
-        "expected": ["Result: PASS", "Grade: A"]
+        "name": "Invalid name followed by valid name",
+        "input": "1\n123\nPython\n120\n",
+        "expected": ["Invalid subject name", "Python Marks: 120.0", "Grade: A"]
     },
     {
-        "name": "B Grade",
-        "marks": [75, 75, 75, 75, 75],
-        "expected": ["Result: PASS", "Grade: B"]
+        "name": "Valid name on fourth attempt",
+        "input": "1\n123\n\n456\nPython\n120\n",
+        "expected": ["Python Marks: 120.0", "Result: PASS"]
     },
     {
-        "name": "C Grade",
-        "marks": [65, 65, 65, 65, 65],
-        "expected": ["Result: PASS", "Grade: C"]
+        "name": "Four invalid subject names",
+        "input": "1\n123\n\n456\n789\n",
+        "expected": ["Too many invalid attempts"],
+        "forbidden": ["STUDENT PERFORMANCE REPORT"]
     },
     {
-        "name": "D Grade",
-        "marks": [55, 55, 55, 55, 55],
-        "expected": ["Result: PASS", "Grade: D"]
+        "name": "Attempt counter resets for next subject",
+        "input": "2\n123\n\n456\nPython\n100\n123\nML\n100\n",
+        "expected": ["Python Marks: 100.0", "ML Marks: 100.0", "Result: PASS"]
     },
     {
-        "name": "Failed Student",
-        "marks": [90, 90, 35, 90, 90],
+        "name": "Non-numeric subject count",
+        "input": "two\n",
+        "expected": ["valid integer for the number of subjects"]
+    },
+    {
+        "name": "Zero subjects",
+        "input": "0\n",
+        "expected": ["positive integer for the number of subjects"]
+    },
+    {
+        "name": "Non-numeric marks",
+        "input": "1\nPython\nabc\n",
+        "expected": ["valid number for marks"]
+    },
+    {
+        "name": "Marks above 150",
+        "input": "1\nPython\n151\n",
+        "expected": ["Marks must be between 0 and 150"]
+    },
+    {
+        "name": "Student fails due to low marks",
+        "input": "1\nPython\n39\n",
         "expected": ["Result: FAIL", "Grade: F"]
-    },
-    {
-        "name": "Invalid Marks",
-        "marks": [110, 90, 80, 70, 60],
-        "expected": ["Invalid marks"]
     }
 ]
 
 passed = 0
 failed = 0
 
-print("\nSTUDENT PERFORMANCE ANALYZER - TEST REPORT")
-print("=" * 50)
+print("\nSTUDENT PERFORMANCE ANALYZER - TEST RESULTS\n")
 
-for test in test_cases:
-    user_input = "\n".join(map(str, test["marks"])) + "\n"
-
+for test in tests:
     result = subprocess.run(
-        [sys.executable, program],
-        input=user_input,
+        [sys.executable, "college_mgmt.py"],
+        input=test["input"],
+        text=True,
         capture_output=True,
-        text=True
+        timeout=5
     )
 
-    output = result.stdout
+    output = result.stdout + result.stderr
 
-    if all(item in output for item in test["expected"]):
+    expected = test.get("expected", [])
+    forbidden = test.get("forbidden", [])
+
+    success = (
+        all(item in output for item in expected)
+        and all(item not in output for item in forbidden)
+    )
+
+    if success:
         print(f"PASS: {test['name']}")
         passed += 1
     else:
         print(f"FAIL: {test['name']}")
-        print("Expected:", test["expected"])
-        print("Actual output:\n", output)
-        if result.stderr:
-            print("Error:", result.stderr)
         failed += 1
+        print("Expected:", expected)
+        print("Forbidden:", forbidden)
+        print("Actual output:\n", output)
 
-print("=" * 50)
-print(f"Total Tests: {len(test_cases)}")
-print(f"Passed: {passed}")
-print(f"Failed: {failed}")
+print("\n------------------------------")
+print("Total Tests:", len(tests))
+print("Passed:", passed)
+print("Failed:", failed)
 
 if failed == 0:
     print("\nAll tests passed successfully!")
 else:
-    print("\nSome tests need attention.")
+    print("\nSome tests failed. Please review the errors.")

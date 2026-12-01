@@ -1,20 +1,44 @@
 import sys
-py=float(input("Enter a marks for Python: "))
-ml=float(input("Enter a marks for Machine Learning: "))
-dl=float(input("Enter a marks for Deep Learning: "))
-nlp=float(input("Enter a marks for Natural Language Processing: "))
-db=float(input("Enter a marks for Database Management: "))
-tot=0
-if (py<0 or py>100 or ml<0 or ml>100 or dl<0 or dl>100 or nlp<0 or nlp>100 or db<0 or db>100):
-    print("Invalid marks. It should be in Range between 0-100")
+sub=[]
+marks=[]
+try:
+    n=int(input ("enter the no. of subjects:"))
+except ValueError:
+    print("Invalid input. Please enter a valid integer for the number of subjects.")
     sys.exit()
-tot=py+ml+dl+nlp+db
-avg=tot/5
-per=(tot/500)*100
+if n<=0:
+    print("Invalid input. Please enter a positive integer for the number of subjects.")
+    sys.exit()
+for i in range(n):
+    att=0
+    while att<4:
+        subj=input(f"Enter the name of subject {i+1}: ")
+        if not subj.strip() or subj.strip().isdigit():
+            att+=1
+            print("Invalid subject name. Please enter a valid subject name.")
+            if att==4:
+                print("Too many invalid attempts. Terminating the program.")
+                sys.exit()
+        else:
+            sub.append(subj)
+            break
+    try:
+        mark=(float(input(f"enter the marks for {subj}: ")))
+    except ValueError:
+        print("Invalid input. Please enter a valid number for marks.")
+        sys.exit()
 
-if(py>=40 and ml>=40 and dl>=40 and nlp>=40 and db>=40):
+    if mark<0 or mark>150:
+        print("Invalid marks. Marks must be between 0 and 150.")
+        sys.exit()
+    marks.append(mark)
+
+tot=sum(marks)
+avg=tot/(len(marks))
+per=(tot/(len(marks)*150))*100
+
+if all(i>=40 for i in marks):
     a="PASS"
-
     if(per>=90):
         b="A+"
     elif(per>=80):
@@ -30,11 +54,8 @@ else:
     b="F"
 
 print("\n\t \t STUDENT PERFORMANCE REPORT\n")
-print("Python Marks:",py)
-print("Machine Learning Marks:",ml)
-print("Deep Learning Marks:",dl)
-print("Natural Language Processing Marks:",nlp)
-print("Database Management Marks:",db,"\n")
+for i in range(n):
+    print(f"{sub[i]} Marks: {marks[i]}")
 print("Total Marks:",tot)
 print("Average Marks:",round(avg,2))
 print("Percentage:",round(per,2),"%\n")

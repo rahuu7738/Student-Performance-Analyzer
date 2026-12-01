@@ -1,30 +1,33 @@
+
 # Student Performance Analyzer
 
 A Python-based command-line application that analyzes student academic performance by calculating total marks, average, percentage, grades, and pass/fail status.
 
 ## Overview
 
-The Student Performance Analyzer is a beginner-friendly Python project developed to practise programming fundamentals, conditional logic, input validation, and automated testing.
+The Student Performance Analyzer is a Python project developed to practise programming fundamentals, loops, lists, input validation, conditional logic, and automated testing.
 
-The current version accepts marks for five predefined subjects and generates a performance report based on the entered marks.
+Version 2 allows users to dynamically select the number of subjects and enter their subject names and marks.
 
 ## Features
 
-- Accepts marks for five predefined subjects.
-- Validates marks within the range of 0–100.
-- Calculates total marks.
-- Calculates average marks.
-- Calculates overall percentage.
+- Dynamically accepts the number of subjects.
+- Accepts subject names and marks from the user.
+- Stores subject names and marks in separate lists.
+- Validates subject names with a maximum of four attempts.
+- Handles non-numeric input using exception handling.
+- Accepts marks between 0 and 150 per subject.
+- Calculates total marks, average, and percentage.
 - Determines PASS or FAIL status.
 - Assigns grades based on percentage.
-- Includes automated test cases for verifying program functionality.
+- Includes automated testing using Python subprocess.
 
 ## Technologies Used
 
-- **Language:** Python
-- **Testing:** Python subprocess module
-- **Version Control:** Git
-- **Repository Hosting:** GitHub
+- Python
+- Python Standard Library
+- Git
+- GitHub
 
 ## Project Structure
 
@@ -36,106 +39,107 @@ Student-Performance-Analyzer/
 └── README.md
 ```
 
-## Grading Criteria
+## Grading System
 
 | Percentage | Grade |
 |---|---|
-| 90–100% | A+ |
-| 80–89% | A |
-| 70–79% | B |
-| 60–69% | C |
-| Below 60% | D |
+| 90–100 | A+ |
+| 80–89.99 | A |
+| 70–79.99 | B |
+| 60–69.99 | C |
+| Below 60 | D |
 
-**Passing Criteria:** A student must score at least 40 marks in every subject to pass. If any subject has marks below 40, the overall result is FAIL and the grade is F.
+### Passing Criteria
+
+- A student must score at least 40 marks in every subject.
+- If any subject has fewer than 40 marks, the result is FAIL and the grade is F.
+
+### Marks Calculation
+
+- Total Marks = Sum of all subject marks.
+- Average Marks = Total Marks / Number of Subjects.
+- Percentage = (Total Marks / Maximum Possible Marks) × 100.
+- Maximum Possible Marks = Number of Subjects × 150.
 
 ## How to Run
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/rahuu7738/Student-Performance-Analyzer.git
 ```
 
-### 2. Navigate to the project directory
+Navigate into the project:
 
 ```bash
 cd Student-Performance-Analyzer
 ```
 
-### 3. Run the application
+Run the application:
 
 ```bash
 python college_mgmt.py
 ```
 
-### 4. Run automated tests
+Run automated tests:
 
 ```bash
 python test_runner.py
 ```
 
-No external Python packages are required for the current version.
+## Automated Testing
 
-## Sample Output
+The test runner checks:
 
-```text
-STUDENT PERFORMANCE REPORT
+1. Valid subject and marks input.
+2. Invalid subject name followed by valid input.
+3. Valid subject name on the fourth attempt.
+4. Termination after four invalid attempts.
+5. Attempt counter reset for the next subject.
+6. Non-numeric subject count.
+7. Zero or negative subject count.
+8. Non-numeric marks.
+9. Marks outside the permitted range.
+10. Student failure due to low marks.
 
-Python Marks: 85
-Machine Learning Marks: 90
-Deep Learning Marks: 75
-Natural Language Processing Marks: 80
-Database Management Marks: 70
+## Concepts Practised
 
-Total Marks: 400
-Average Marks: 80.0
-Percentage: 80.0 %
+- Variables and data types
+- User input and type conversion
+- Lists and append()
+- for and while loops
+- Nested loops
+- break and sys.exit()
+- try-except exception handling
+- Conditional statements
+- Built-in functions: sum(), len(), all()
+- Automated testing
+- Git and GitHub
 
-Result: PASS
-Grade: A
-```
+## Version History
 
-## Testing
+### V1
+- Fixed five predefined subjects.
+- Basic marks calculation.
+- PASS/FAIL and grade determination.
+- Initial automated tests.
 
-The project includes an automated test runner that checks seven scenarios:
+### V2
+- Dynamic subject selection.
+- Separate lists for subject names and marks.
+- Subject name validation with four attempts.
+- Marks validation with a maximum of 150.
+- Dynamic total, average, and percentage calculation.
+- Updated automated test coverage.
 
-- A+ Grade
-- A Grade
-- B Grade
-- C Grade
-- D Grade
-- Failed Student
-- Invalid Marks
+## Future Improvements
 
-**Latest test result:** 7/7 test cases passed.
-
-## Current Version
-
-**V1 – Fixed Subject Performance Analysis**
-
-The current version uses five predefined subjects. Future versions will introduce more flexible student and subject management.
-
-## Planned Improvements
-
-- Dynamic subject selection and marks entry.
-- Better handling of non-numeric input.
-- Support for multiple student records.
-- Code modularization using functions.
-- File handling and CSV integration.
-- Student performance data analysis.
-
-## Learning Outcomes
-
-Through this project, I am practising:
-
-- Python variables and data types.
-- User input and type conversion.
-- Conditional statements.
-- Logical operators.
-- Input validation.
-- Automated testing.
-- Git and GitHub version control.
+- Support multiple student records.
+- Use dictionaries to organize student data.
+- Implement reusable functions.
+- Store student records in CSV files.
+- Perform data analysis and visualization.
 
 ---
 
-**Developed as part of my Python programming and AI Engineering learning journey.**
+Developed as part of my Python programming and AI Engineering learning journey.
